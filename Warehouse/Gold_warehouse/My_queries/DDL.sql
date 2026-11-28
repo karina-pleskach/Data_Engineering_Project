@@ -113,3 +113,18 @@ CREATE TABLE [dbo].[DimAirQualityParameter] (
 
 ALTER TABLE [dbo].[DimAirQualityParameter]
 ADD CONSTRAINT [PK_DimAirQualityParameter] PRIMARY KEY NONCLUSTERED ([parameter_id]) NOT ENFORCED;
+
+CREATE TABLE [dbo].[FactAirQualityDaily] (
+    [date] DATE NOT NULL,
+    [location_id] BIGINT NOT NULL,
+    [parameter_id] INT NOT NULL,
+    [avg_measurement] FLOAT NOT NULL,
+    [median_measurement] FLOAT NOT NULL,
+    [min_measurement] FLOAT NOT NULL,
+    [max_measurement] FLOAT NOT NULL,
+    [stddev_measurement] FLOAT,
+    [measurement_count] BIGINT NOT NULL
+);
+
+ALTER TABLE [dbo].[FactAirQualityDaily]
+ADD CONSTRAINT [PK_FactAirQualityDaily] PRIMARY KEY NONCLUSTERED ([date], [location_id], [parameter_id]) NOT ENFORCED;

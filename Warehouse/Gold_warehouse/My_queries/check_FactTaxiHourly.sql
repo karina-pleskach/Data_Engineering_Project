@@ -19,3 +19,8 @@ HAVING COUNT(*) > 1;
 SELECT DISTINCT MONTH([date]) AS month, YEAR([date]) AS year
 FROM [dbo].[FactTaxiHourly]
 ORDER BY [year], [month];
+
+SELECT TOP 5 [date], [hour], [pickup_location_id], [dropoff_location_id], [trip_count]
+FROM [dbo].[FactTaxiHourly]
+WHERE [trip_count] = (SELECT MAX([trip_count])
+                    FROM [dbo].[FactTaxiHourly]);
