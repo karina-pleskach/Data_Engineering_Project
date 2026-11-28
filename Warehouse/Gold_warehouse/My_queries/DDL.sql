@@ -128,3 +128,19 @@ CREATE TABLE [dbo].[FactAirQualityDaily] (
 
 ALTER TABLE [dbo].[FactAirQualityDaily]
 ADD CONSTRAINT [PK_FactAirQualityDaily] PRIMARY KEY NONCLUSTERED ([date], [location_id], [parameter_id]) NOT ENFORCED;
+
+CREATE TABLE [dbo].[FactAirQualityHourly] (
+    [date] DATE NOT NULL,
+    [hour] SMALLINT NOT NULL,
+    [location_id] BIGINT NOT NULL,
+    [parameter_id] INT NOT NULL,
+    [avg_measurement] FLOAT NOT NULL,
+    [median_measurement] FLOAT NOT NULL,
+    [min_measurement] FLOAT NOT NULL,
+    [max_measurement] FLOAT NOT NULL,
+    [stddev_measurement] FLOAT,
+    [measurement_count] BIGINT NOT NULL
+);
+
+ALTER TABLE [dbo].[FactAirQualityHourly]
+ADD CONSTRAINT [PK_FactAirQualityHourly] PRIMARY KEY NONCLUSTERED ([date], [hour], [location_id], [parameter_id]) NOT ENFORCED;
