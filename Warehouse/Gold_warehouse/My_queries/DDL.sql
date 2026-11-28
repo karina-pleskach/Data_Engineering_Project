@@ -144,3 +144,11 @@ CREATE TABLE [dbo].[FactAirQualityHourly] (
 
 ALTER TABLE [dbo].[FactAirQualityHourly]
 ADD CONSTRAINT [PK_FactAirQualityHourly] PRIMARY KEY NONCLUSTERED ([date], [hour], [location_id], [parameter_id]) NOT ENFORCED;
+
+CREATE TABLE [dbo].[DimFX] (
+    [date] DATE NOT NULL,
+    [usd_to_eur_multiplier] FLOAT NOT NULL
+);
+
+ALTER TABLE [dbo].[DimFX]
+ADD CONSTRAINT [PK_DimFX] PRIMARY KEY NONCLUSTERED ([date]) NOT ENFORCED;
