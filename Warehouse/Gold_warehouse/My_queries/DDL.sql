@@ -163,3 +163,19 @@ ADD CONSTRAINT [PK_DimGDP] PRIMARY KEY NONCLUSTERED ([year]) NOT ENFORCED;
 
 ALTER TABLE [dbo].[DimDate]
 ADD [season_number] SMALLINT;
+
+CREATE TABLE [dbo].[DimTimeOfDay] (
+    [time_of_day] VARCHAR(20) NOT NULL,
+    [sort_order] SMALLINT NOT NULL
+);
+
+ALTER TABLE [dbo].[DimTimeOfDay]
+ADD CONSTRAINT [PK_DimTimeOfDay] PRIMARY KEY NONCLUSTERED ([time_of_day]) NOT ENFORCED;
+
+INSERT INTO [dbo].[DimTimeOfDay] ([time_of_day], [sort_order])
+VALUES ('Night', 1),
+    ('Early morning', 2),
+    ('Morning', 3),
+    ('Afternoon', 4),
+    ('Evening', 5),
+    ('Late evening', 6);
