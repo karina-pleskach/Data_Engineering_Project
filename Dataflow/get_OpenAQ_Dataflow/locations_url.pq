@@ -1,1 +1,1 @@
-base_url & "locations?bbox=-74.25909,40.477399,-73.700272,40.917577&" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = type text]
+base_url & "locations?bbox=" & west_NYC_longitude & "," & south_NYC_latitude & "," & east_NYC_longitude & "," & north_NYC_latitude & "&" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = type text]

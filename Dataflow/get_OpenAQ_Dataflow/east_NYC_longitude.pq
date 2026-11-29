@@ -1,0 +1,1 @@
+"-73.700272" meta [IsParameterQuery = true, IsParameterQueryRequired = false, Type = type text]
