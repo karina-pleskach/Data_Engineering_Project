@@ -1,0 +1,85 @@
+{
+    "$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {},
+    "variables": {},
+    "resources": [
+        {
+            "name": "FX_Pipeline",
+            "type": "pipelines",
+            "apiVersion": "2018-06-01",
+            "properties": {
+                "activities": [
+                    {
+                        "name": "load_to_Bronze",
+                        "type": "RefreshDataflow",
+                        "dependsOn": [],
+                        "policy": {
+                            "timeout": "0.12:00:00",
+                            "retry": 0,
+                            "retryIntervalInSeconds": 30,
+                            "secureOutput": false,
+                            "secureInput": false
+                        },
+                        "typeProperties": {
+                            "dataflowId": "441c5fa5-5dfb-4577-a530-732e4a9296df",
+                            "workspaceId": "7267c3dd-58a1-43e7-8700-fdb441903273",
+                            "notifyOption": "NoNotification",
+                            "dataflowType": "DataflowFabric",
+                            "executeMashupQueriesOnly": true
+                        }
+                    },
+                    {
+                        "name": "load_to_Silver",
+                        "type": "TridentNotebook",
+                        "dependsOn": [
+                            {
+                                "activity": "load_to_Bronze",
+                                "dependencyConditions": [
+                                    "Succeeded"
+                                ]
+                            }
+                        ],
+                        "policy": {
+                            "timeout": "0.12:00:00",
+                            "retry": 0,
+                            "retryIntervalInSeconds": 30,
+                            "secureOutput": false,
+                            "secureInput": false
+                        },
+                        "typeProperties": {
+                            "notebookId": "a6e6a2c7-83f7-4d74-855d-3c7d9ef266bb",
+                            "workspaceId": "7267c3dd-58a1-43e7-8700-fdb441903273"
+                        }
+                    },
+                    {
+                        "name": "load_to_Gold",
+                        "type": "TridentNotebook",
+                        "dependsOn": [
+                            {
+                                "activity": "load_to_Silver",
+                                "dependencyConditions": [
+                                    "Succeeded"
+                                ]
+                            }
+                        ],
+                        "policy": {
+                            "timeout": "0.12:00:00",
+                            "retry": 0,
+                            "retryIntervalInSeconds": 30,
+                            "secureOutput": false,
+                            "secureInput": false
+                        },
+                        "typeProperties": {
+                            "notebookId": "78570e0f-e0a3-47c5-ba43-47a0e54365b3",
+                            "workspaceId": "7267c3dd-58a1-43e7-8700-fdb441903273"
+                        }
+                    }
+                ],
+                "lastModifiedByObjectId": "1c20ea16-7932-4365-8a7b-ae3a559b1594",
+                "lastPublishTime": "2026-11-30T01:35:16Z"
+            },
+            "dependsOn": []
+        }
+    ]
+}
